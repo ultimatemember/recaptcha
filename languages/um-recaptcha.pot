@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T21:20:48+00:00\n"
+"POT-Creation-Date: 2026-12-09T21:23:42+00:00\n"
 "Project-Id-Version: Ultimate Member - reCAPTCHA 2.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/recaptcha\n"
 "X-Domain: um-recaptcha\n"
@@ -565,42 +565,42 @@ msgstr ""
 msgid "reCAPTCHA score"
 msgstr ""
 
-#: includes/common/class-captcha.php:122
-#: includes/common/class-captcha.php:369
+#: includes/common/class-captcha.php:133
+#: includes/common/class-captcha.php:385
 msgid "<strong>Error</strong>: The secret parameter is missing."
 msgstr ""
 
-#: includes/common/class-captcha.php:123
-#: includes/common/class-captcha.php:372
+#: includes/common/class-captcha.php:134
+#: includes/common/class-captcha.php:388
 msgid "<strong>Error</strong>: The secret parameter is invalid or malformed."
 msgstr ""
 
-#: includes/common/class-captcha.php:124
-#: includes/common/class-captcha.php:375
+#: includes/common/class-captcha.php:135
+#: includes/common/class-captcha.php:391
 msgid "<strong>Error</strong>: The response parameter is missing."
 msgstr ""
 
-#: includes/common/class-captcha.php:125
-#: includes/common/class-captcha.php:378
+#: includes/common/class-captcha.php:136
+#: includes/common/class-captcha.php:394
 msgid "<strong>Error</strong>: The response parameter is invalid or malformed."
 msgstr ""
 
-#: includes/common/class-captcha.php:126
-#: includes/common/class-captcha.php:381
+#: includes/common/class-captcha.php:137
+#: includes/common/class-captcha.php:397
 msgid "<strong>Error</strong>: The request is invalid or malformed."
 msgstr ""
 
-#: includes/common/class-captcha.php:127
-#: includes/common/class-captcha.php:384
+#: includes/common/class-captcha.php:138
+#: includes/common/class-captcha.php:400
 msgid "<strong>Error</strong>: The response is no longer valid: either is too old or has been used previously."
 msgstr ""
 
-#: includes/common/class-captcha.php:128
-#: includes/common/class-captcha.php:387
+#: includes/common/class-captcha.php:139
+#: includes/common/class-captcha.php:403
 msgid "<strong>Error</strong>: Undefined reCAPTCHA error."
 msgstr ""
 
-#: includes/common/class-captcha.php:360
+#: includes/common/class-captcha.php:376
 #: includes/common/class-wp-lost-password.php:125
 #: includes/common/class-wp-lost-password.php:162
 #: includes/common/class-wp-register.php:125
@@ -608,20 +608,20 @@ msgstr ""
 msgid "<strong>Error</strong>: Please confirm you are not a robot."
 msgstr ""
 
-#: includes/common/class-captcha.php:363
+#: includes/common/class-captcha.php:379
 #: includes/common/class-wp-lost-password.php:136
 #: includes/common/class-wp-register.php:137
 msgid "<strong>Error</strong>: It is very likely a bot."
 msgstr ""
 
-#: includes/common/class-captcha.php:366
+#: includes/common/class-captcha.php:382
 #: includes/common/class-wp-lost-password.php:142
 #: includes/common/class-wp-register.php:143
 msgid "<strong>Error</strong>: Invalid response the `action` parameter."
 msgstr ""
 
 #. translators: %s: Google reCAPTCHA error code
-#: includes/common/class-captcha.php:391
+#: includes/common/class-captcha.php:407
 #, php-format
 msgid "<strong>Error</strong>: reCAPTCHA Code: %s"
 msgstr ""
