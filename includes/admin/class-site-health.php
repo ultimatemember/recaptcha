@@ -32,12 +32,13 @@ class Site_Health {
 			'description' => sprintf( __( 'This debug information for your "%s" extension installation can assist you in getting support.', 'um-recaptcha' ), UM_RECAPTCHA_EXTENSION ),
 			'fields'      => array(
 				'g_recaptcha_status'  => array(
-					'label' => __( 'Enable Google reCAPTCHA', 'um-recaptcha' ),
+					'label' => __( 'Enable Google reCAPTCHA on the UM Forms by default', 'um-recaptcha' ),
 					'value' => UM()->options()->get( 'g_recaptcha_status' ) ? $labels['yes'] : $labels['no'],
 				),
 				'g_recaptcha_version' => array(
 					'label' => __( 'reCAPTCHA type', 'um-recaptcha' ),
-					'value' => 'v2' === UM()->options()->get( 'g_recaptcha_version' ) ? __( 'reCAPTCHA v2', 'um-recaptcha' ) : __( 'reCAPTCHA v3', 'um-recaptcha' ),
+					// An empty version is handled as v2 (see `Captcha::get_key()`).
+					'value' => 'v3' === UM()->options()->get( 'g_recaptcha_version' ) ? __( 'reCAPTCHA v3', 'um-recaptcha' ) : __( 'reCAPTCHA v2', 'um-recaptcha' ),
 				),
 			),
 		);
