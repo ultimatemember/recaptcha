@@ -350,7 +350,7 @@ class Settings {
 	 * @return array
 	 */
 	public function extend_scan_files( $scan_files ) {
-		$extension_files['um-recaptcha'] = UM()->admin_settings()->scan_template_files( UM_RECAPTCHA_PATH . '/templates/' );
+		$extension_files['um-recaptcha'] = UM()->admin_settings()->scan_template_files( UM_RECAPTCHA_PATH . 'templates/' );
 		return array_merge( $scan_files, $extension_files );
 	}
 
