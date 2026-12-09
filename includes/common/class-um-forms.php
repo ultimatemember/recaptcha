@@ -18,8 +18,8 @@ class UM_Forms extends Captcha {
 	 * @since 2.1.0
 	 */
 	public function __construct() {
-		add_filter( 'um_login_form_primary_btn_classes', array( $this, 'extends_classes' ) ); // new/old UI both
-		add_filter( 'um_register_form_primary_btn_classes', array( $this, 'extends_classes' ) ); // new/old UI both
+		add_filter( 'um_login_form_primary_btn_classes', array( $this, 'extends_classes' ), 10, 2 ); // new/old UI both
+		add_filter( 'um_register_form_primary_btn_classes', array( $this, 'extends_classes' ), 10, 2 ); // new/old UI both
 
 		// enqueue script
 		add_action( 'um_pre_register_shortcode', array( $this, 'enqueue_scripts' ) );
@@ -64,8 +64,30 @@ class UM_Forms extends Captcha {
 		return false !== $enable;
 	}
 
-	public function extends_classes( $classes ) {
-		if ( ! self::is_allowed() ) {
+	/**
+	 * Adds the `um-has-recaptcha` class to the primary button of the Login and Registration forms with the
+	 * invisible reCAPTCHA v2.
+	 *
+	 * The class excludes the button from the core click handler that submits the form without the reCAPTCHA
+	 * token. The reCAPTCHA status of the form has priority over the global setting, the same as for
+	 * rendering and validating the reCAPTCHA.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param array $classes Primary button classes.
+	 * @param array $args    Form arguments.
+	 *
+	 * @return array
+	 */
+	public function extends_classes( $classes, $args = array() ) {
+		$allowed_args = array();
+		if ( isset( $args['g_recaptcha_status'] ) ) {
+			$allowed_args['g_recaptcha_status'] = $args['g_recaptcha_status'];
+		}
+		if ( isset( $args['mode'] ) ) {
+			$allowed_args['mode'] = $args['mode'];
+		}
+		if ( ! self::is_allowed( $allowed_args ) ) {
 			return $classes;
 		}
 
