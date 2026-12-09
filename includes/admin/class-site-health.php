@@ -123,25 +123,65 @@ class Site_Health {
 		return $info;
 	}
 
+	/**
+	 * Adds the reCAPTCHA status of the Registration form to the debug information.
+	 *
+	 * @param array $info    Debug information of the form.
+	 * @param int   $form_id Form ID.
+	 *
+	 * @return array
+	 */
 	public function debug_information_register_form( $info, $form_id ) {
 		$info[] = array(
 			'g_recaptcha_status' => array(
 				'label' => __( 'reCAPTCHA status on this form', 'um-recaptcha' ),
-				'value' => ! empty( get_post_meta( $form_id, '_um_register_g_recaptcha_status', true ) ) ? __( 'Yes', 'um-recaptcha' ) : __( 'No', 'um-recaptcha' ),
+				'value' => $this->get_form_status_label( $form_id, 'register' ),
 			),
 		);
 
 		return $info;
 	}
 
+	/**
+	 * Adds the reCAPTCHA status of the Login form to the debug information.
+	 *
+	 * @param array $info    Debug information of the form.
+	 * @param int   $form_id Form ID.
+	 *
+	 * @return array
+	 */
 	public function debug_information_login_form( $info, $form_id ) {
 		$info[] = array(
 			'g_recaptcha_status' => array(
 				'label' => __( 'reCAPTCHA status on this form', 'um-recaptcha' ),
-				'value' => ! empty( get_post_meta( $form_id, '_um_login_g_recaptcha_status', true ) ) ? __( 'Yes', 'um-recaptcha' ) : __( 'No', 'um-recaptcha' ),
+				'value' => $this->get_form_status_label( $form_id, 'login' ),
 			),
 		);
 
 		return $info;
+	}
+
+	/**
+	 * Gets the reCAPTCHA status of the form for the debug information.
+	 *
+	 * The form setting has priority. When the form has no own setting (it wasn't saved since the extension
+	 * was activated), the global "Enable Google reCAPTCHA on the UM Forms by default" setting is used.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param int    $form_id Form ID.
+	 * @param string $mode    Form mode: `login` or `register`.
+	 *
+	 * @return string
+	 */
+	private function get_form_status_label( $form_id, $mode ) {
+		$meta_key = '_um_' . $mode . '_g_recaptcha_status';
+		if ( metadata_exists( 'post', $form_id, $meta_key ) ) {
+			return get_post_meta( $form_id, $meta_key, true ) ? __( 'Yes', 'um-recaptcha' ) : __( 'No', 'um-recaptcha' );
+		}
+
+		$global = UM()->options()->get( 'g_recaptcha_status' ) ? __( 'Yes', 'um-recaptcha' ) : __( 'No', 'um-recaptcha' );
+		// translators: %s: value of the global setting ("Yes" or "No").
+		return sprintf( __( 'Get from global value (%s)', 'um-recaptcha' ), $global );
 	}
 }
