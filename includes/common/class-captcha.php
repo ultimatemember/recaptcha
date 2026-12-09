@@ -15,6 +15,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Captcha {
 
 	/**
+	 * Whether the `wp_authenticate` validation hooks are registered.
+	 *
+	 * A class property instead of a static variable in the method: before PHP 8.1 the static variables of an
+	 * inherited method aren't shared between the child classes, so every child class (`WP_Login_Form`,
+	 * `WP_Login_Widget`) registered the hooks and the same reCAPTCHA token was verified twice.
+	 *
+	 * @var bool
+	 */
+	protected static $authenticate_validation_inited = false;
+
+	/**
 	 * @return bool
 	 */
 	protected static function um_is_api_request() {
@@ -214,16 +225,21 @@ class Captcha {
 		return json_decode( $result );
 	}
 
+	/**
+	 * Registers the `wp_authenticate` validation hooks once for all forms that use them.
+	 *
+	 * @since 2.4.0
+	 */
 	protected function init_authenticate_validation() {
-		static $inited = false;
-
-		if ( false === $inited ) {
-			add_action( 'wp_authenticate', array( $this, 'wp_authenticate_recaptcha_validation' ), 2, 2 );
-			add_action( 'um_before_signon_after_account_changes', array( $this, 'remove_wp_authenticate_recaptcha_validation' ) );
-			add_filter( 'wp_login_errors', array( $this, 'um_authenticate_recaptcha_errors' ) );
+		if ( self::$authenticate_validation_inited ) {
+			return;
 		}
 
-		$inited = true;
+		add_action( 'wp_authenticate', array( $this, 'wp_authenticate_recaptcha_validation' ), 2, 2 );
+		add_action( 'um_before_signon_after_account_changes', array( $this, 'remove_wp_authenticate_recaptcha_validation' ) );
+		add_filter( 'wp_login_errors', array( $this, 'um_authenticate_recaptcha_errors' ) );
+
+		self::$authenticate_validation_inited = true;
 	}
 
 	/**
