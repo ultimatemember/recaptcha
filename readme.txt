@@ -3,13 +3,13 @@ Author URI: https://ultimatemember.com/
 Plugin URI: https://ultimatemember.com/extensions/google-recaptcha/
 Contributors: ultimatemember, champsupertramp, nsinelnikov
 Tags: community, member, membership, user-profile
-Requires at least: 6.3
-Requires PHP: 7.0
+Requires at least: 6.9
+Requires PHP: 7.2
 Tested up to: 7.2
 Stable tag: 2.4.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
-Requires UM core at least: 2.10.5
+Requires UM core at least: 2.15.0
 
 Stop bots on your registration & login forms with Google reCAPTCHA
 
@@ -35,7 +35,7 @@ If you are a developer and you need to know the list of UM Hooks, make this via 
 
 = Documentation & Support =
 
-Got a problem or need help with Ultimate Member? Head over to our [documentation](http://docs.ultimatemember.com/) and perform a search of the knowledge base. If you can’t find a solution to your issue then you can create a topic on the [support forum](https://wordpress.org/support/plugin/um-online).
+Got a problem or need help with Ultimate Member? Head over to our [documentation](http://docs.ultimatemember.com/) and perform a search of the knowledge base. If you can’t find a solution to your issue then you can create a topic on the [support forum](https://wordpress.org/support/plugin/um-recaptcha).
 
 == Installation ==
 
@@ -69,20 +69,27 @@ Yes, by adding the Google reCAPTCHA to your Ultimate Member registration form, i
 
 == Changelog ==
 
-= Important: Please update to Ultimate Member 2.1 before updating the extension =
+= Important: Please update to Ultimate Member 2.15.0 before updating the extension =
 
-= 2.4.0: June xx, 2025 =
+= 2.4.0: December xx, 2026 =
 
+* Added: Site Health debug information (extension settings and the reCAPTCHA status of the Login and Registration forms)
 * Tweak: Refactored classes and methods to make the clear dependencies between API and UI versions.
 * Tweak: Ultimate Member new UI compatibility.
-* Updated: PHP requirement - the minimum PHP version is now upgraded to 7.0.
+* Tweak: The "Enable Google reCAPTCHA" setting is renamed to "Enable Google reCAPTCHA on the UM Forms by default" and applies to the UM Login and Registration forms only. reCAPTCHA on the UM password reset form, the wp-login.php login, registration and lost password forms and the `wp_login_form()` login form is controlled only by its own setting.
+* Tweak: reCAPTCHA scripts for the Private Messages login modal (member directory, user profile) are loaded by the Private Messages extension (requires Private Messages 2.5.0).
+* Tweak: reCAPTCHA scripts aren't loaded for logged-in users.
+* Tweak: WordPress 7.2 compatibility (replaced the deprecated jQuery `.submit()` shorthand).
+* Fixed: Default value of the "reCAPTCHA status on this form" setting in the Login and Registration form settings.
+* Fixed: Path of the extension templates in the templates override scan (double slash).
+* Updated: Requirements - the minimum WordPress version is now 6.9, PHP 7.2 and Ultimate Member 2.15.0.
 * Deprecated: reCAPTCHA Type setting Image/Audio due to API updates.
 
 * Templates required update:
   - captcha.php
   - captcha-v3.php (deprecated and merged with captcha.php)
   - wp-captcha.php
-  - wp-captcha-v3.php (deprecated and merged with captcha.php)
+  - wp-captcha-v3.php (deprecated and merged with wp-captcha.php)
 
 * Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade
 
@@ -221,4 +228,4 @@ Yes, by adding the Google reCAPTCHA to your Ultimate Member registration form, i
 * Fixed: Recaptcha ID and Social Login conflict
 
 = 2.4.0 =
-Increased the minimum PHP and WordPress requirements. The plugin now requires at least PHP 7.0 and WordPress 6.3.
+Increased the minimum requirements. The plugin now requires at least PHP 7.2, WordPress 6.9 and Ultimate Member 2.15.0.

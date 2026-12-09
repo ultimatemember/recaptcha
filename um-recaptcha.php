@@ -10,10 +10,10 @@
  * License URI: http://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: um-recaptcha
  * Domain Path: /languages
- * Requires at least: 6.3
- * Requires PHP: 7.0
+ * Requires at least: 6.9
+ * Requires PHP: 7.2
  * Requires Plugins: ultimate-member
- * UM version: 2.10.5
+ * UM version: 2.15.0
  * UM Cross Extensions: um-messaging, um-social-login
  *
  * @package UM_reCAPTCHA
