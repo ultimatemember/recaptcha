@@ -47,14 +47,30 @@ class Setup {
 	 */
 	private function set_default_settings() {
 		$options = get_option( 'um_options', array() );
+		$options = is_array( $options ) ? $options : array();
+
+		$missing = array();
 		foreach ( $this->settings_defaults as $key => $value ) {
-			//set new options to default
+			// Set new options to default.
 			if ( ! isset( $options[ $key ] ) ) {
-				$options[ $key ] = $value;
+				$missing[ $key ] = $value;
 			}
 		}
 
-		update_option( 'um_options', $options );
+		if ( empty( $missing ) ) {
+			return;
+		}
+
+		if ( function_exists( 'UM' ) ) {
+			// Update through the UM API to keep the options cached in the current request in sync:
+			// a later `UM()->options()->update()` in the same request would overwrite a direct `update_option()`.
+			foreach ( $missing as $key => $value ) {
+				UM()->options()->update( $key, $value );
+			}
+			return;
+		}
+
+		update_option( 'um_options', array_merge( $options, $missing ) );
 	}
 
 	/**

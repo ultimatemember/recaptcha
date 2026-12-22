@@ -140,3 +140,41 @@ function um_recaptcha_activation_hook() {
 	$recaptcha_setup = new um_ext\um_recaptcha\common\Setup();
 	$recaptcha_setup->run_setup();
 }
+
+if ( ! function_exists( 'um_recaptcha_maybe_version_upgrade' ) ) {
+	/**
+	 * Runs the extension setup once after the extension files were updated.
+	 *
+	 * WordPress doesn't fire the activation hook on plugin update (the plugin is re-activated silently),
+	 * so new default settings and other changes of the activation routine would never be applied on existing sites.
+	 * The check compares the stored `um_recaptcha_version` option with the current extension version and,
+	 * on mismatch, re-runs the activation routine (only the missing default settings are added,
+	 * the saved settings are not overwritten).
+	 *
+	 * The first install is handled by the activation hook, so an empty stored version is skipped here.
+	 * Hooked on `init` because the setup uses translations and Ultimate Member options.
+	 *
+	 * @since 2.4.0
+	 */
+	function um_recaptcha_maybe_version_upgrade() {
+		if ( ! function_exists( 'UM' ) ) {
+			return;
+		}
+
+		$version = get_option( 'um_recaptcha_version' );
+		if ( empty( $version ) || UM_RECAPTCHA_VERSION === $version ) {
+			return;
+		}
+
+		// Avoid parallel runs right after update when many requests come at the same time. The lock expires after 1 minute.
+		if ( false !== get_transient( 'um_recaptcha_version_upgrade_lock' ) ) {
+			return;
+		}
+		set_transient( 'um_recaptcha_version_upgrade_lock', 1, MINUTE_IN_SECONDS );
+
+		um_recaptcha_activation_hook();
+
+		delete_transient( 'um_recaptcha_version_upgrade_lock' );
+	}
+}
+add_action( 'init', 'um_recaptcha_maybe_version_upgrade', 1 );
